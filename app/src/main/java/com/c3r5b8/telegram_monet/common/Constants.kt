@@ -1,9 +1,9 @@
 package com.c3r5b8.telegram_monet.common
 object Constants {
 
-    const val URL_ABOUT = "https://github.com/mi-g-alex/Telegram-Monet/blob/main/README.md"
+    const val URL_ABOUT = "https://github.com/vslvrsh/Telegram-Monet/blob/main/README.md"
     const val URL_TELEGRAM = "https://t.me/tgmonet"
-    const val URL_GITHUB = "https://github.com/mi-g-alex/Telegram-Monet"
+    const val URL_GITHUB = "https://github.com/vslvrsh/Telegram-Monet"
 
     // Files Names
     const val INPUT_FILE_TELEGRAM_LIGHT = "monet_light.attheme"
@@ -27,5 +27,6 @@ object Constants {
     const val SHARED_USE_COLORFUL_NICKNAME = "useColorNick"
     const val SHARED_USE_OLD_CHAT_STYLE = "useOldChatStyle"
     const val SHARED_USE_USE_DIVIDER = "useDivider"
+    const val SHARED_USE_COLORFUL_AVATARS = "useColorfulAvatars"
     const val SHARED_SELECTED_PALETTE_ID = "selectedPaletteId"
 }

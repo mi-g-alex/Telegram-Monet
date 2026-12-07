@@ -39,6 +39,7 @@ fun MainScreen(
 	val isNicknameColorful by viewModel.isNicknameColorful.collectAsState()
 	val isAlterOutColor by viewModel.isAlterOutColor.collectAsState()
 	val isUseDivider by viewModel.isUseDivider.collectAsState()
+	val isColorfulAvatars by viewModel.isColorfulAvatars.collectAsState()
 	val allPalettes by viewModel.allPalettes.collectAsState()
 	val selectedPaletteId by viewModel.selectedPaletteId.collectAsState()
 
@@ -51,6 +52,7 @@ fun MainScreen(
 		isNicknameColorful = isNicknameColorful,
 		isAlterOutColor = isAlterOutColor,
 		isUseDivider = isUseDivider,
+		isColorfulAvatars = isColorfulAvatars,
 		allPalettes = allPalettes,
 		selectedPaletteId = selectedPaletteId,
 		setAmoled = { viewModel.setSettings(Constants.SHARED_IS_AMOLED, it) },
@@ -59,6 +61,7 @@ fun MainScreen(
 		setNicknameColorful = { viewModel.setSettings(Constants.SHARED_USE_COLORFUL_NICKNAME, it) },
 		setUseOldChatStyle = { viewModel.setSettings(Constants.SHARED_USE_OLD_CHAT_STYLE, it) },
 		setUseDivider = { viewModel.setSettings(Constants.SHARED_USE_USE_DIVIDER, it) },
+		setColorfulAvatars = { viewModel.setSettings(Constants.SHARED_USE_COLORFUL_AVATARS, it) },
 		onSelectPalette = { viewModel.selectPalette(it) },
 		onDeletePalette = { viewModel.deletePalette(it) },
 		onEditPalette = onEditPalette,
@@ -76,6 +79,7 @@ private fun MainScreenComponent(
 	isNicknameColorful: Boolean,
 	isAlterOutColor: Boolean,
 	isUseDivider: Boolean,
+	isColorfulAvatars: Boolean,
 	allPalettes: List<PaletteEntity>,
 	selectedPaletteId: Int,
 	setAmoled: (value: Boolean) -> Unit,
@@ -84,6 +88,7 @@ private fun MainScreenComponent(
 	setNicknameColorful: (value: Boolean) -> Unit,
 	setUseOldChatStyle: (value: Boolean) -> Unit,
 	setUseDivider: (value: Boolean) -> Unit,
+	setColorfulAvatars: (value: Boolean) -> Unit,
 	onSelectPalette: (Int) -> Unit,
 	onDeletePalette: (PaletteEntity) -> Unit,
 	onEditPalette: (Int) -> Unit,
@@ -154,12 +159,14 @@ private fun MainScreenComponent(
 					isAmoled = isAmoled,
 					isGradient = isGradient,
 					isAvatarGradient = isAvatarGradient,
+					isColorfulAvatars = isColorfulAvatars,
 					isNicknameColorful = isNicknameColorful,
 					isAlterOutColor = isAlterOutColor,
 					isUseDivider = isUseDivider,
 					setAmoled = setAmoled,
 					setGradient = setGradient,
 					setAvatarGradient = setAvatarGradient,
+					setColorfulAvatars = setColorfulAvatars,
 					setNicknameColorful = setNicknameColorful,
 					setUseAlterOutColor = setUseOldChatStyle,
 					setUseDivider = setUseDivider,
@@ -183,6 +190,7 @@ private fun MainScreenPreview() {
 		isNicknameColorful = false,
 		isAlterOutColor = true,
 		isUseDivider = false,
+		isColorfulAvatars = false,
 		allPalettes = emptyList(),
 		selectedPaletteId = -1,
 		setAmoled = {},
@@ -191,6 +199,7 @@ private fun MainScreenPreview() {
 		setNicknameColorful = {},
 		setUseOldChatStyle = {},
 		setUseDivider = {},
+		setColorfulAvatars = {},
 		onSelectPalette = {},
 		onDeletePalette = {},
 		onEditPalette = {},
