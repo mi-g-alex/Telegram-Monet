@@ -18,8 +18,8 @@ android {
         minSdk = 26
         targetSdk = 36
 
-		versionCode = 26101801
-        versionName = "13.0.2"
+        versionCode = 26120701
+        versionName = "13.4.4"
 
         resourceConfigurations.addAll(
             arrayOf(
@@ -51,7 +51,11 @@ android {
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (project.findProperty("RELEASE_STORE_FILE") != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -117,4 +121,6 @@ dependencies {
 
     // Color Picker
     implementation(libs.colorpicker.compose)
+
+    testImplementation("junit:junit:4.13.2")
 }

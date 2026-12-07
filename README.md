@@ -1,47 +1,40 @@
-# Telegram Monet (Android 8 or above)
+# Telegram Monet — Updated for Telegram 13.4.4+ (Android 8.0+)
 
 <p>
-    <a href="https://github.com/c3r5b8/Telegram-Monet/stargazers"><img src="https://img.shields.io/github/stars/c3r5b8/Telegram-Monet?colorA=1e1e28&colorB=c9cbff&style=for-the-badge&logo=starship style=for-the-badge"></a>
-    <a href="https://github.com/c3r5b8/Telegram-Monet/issues"><img src="https://img.shields.io/github/issues/c3r5b8/Telegram-Monet?colorA=1e1e28&colorB=f7be95&style=for-the-badge"></a>
-    <a href="https://github.com/c3r5b8/Telegram-Monet/contributors"><img src="https://img.shields.io/github/contributors/c3r5b8/Telegram-Monet?colorA=1e1e28&colorB=b1e1a6&style=for-the-badge"></a>
+    <a href="https://github.com/vslvrsh/Telegram-Monet/releases"><img src="https://img.shields.io/github/v/release/vslvrsh/Telegram-Monet?colorA=1e1e28&colorB=c9cbff&style=for-the-badge" alt="Release"></a>
+    <a href="https://github.com/vslvrsh/Telegram-Monet/stargazers"><img src="https://img.shields.io/github/stars/vslvrsh/Telegram-Monet?colorA=1e1e28&colorB=b1e1a6&style=for-the-badge" alt="Stars"></a>
+    <a href="https://github.com/vslvrsh/Telegram-Monet/issues"><img src="https://img.shields.io/github/issues/vslvrsh/Telegram-Monet?colorA=1e1e28&colorB=f7be95&style=for-the-badge" alt="Issues"></a>
 </p>
 
-<img src=screen.gif alt=drawing height=772 />
+Dynamic Material You (Monet) theme generator (`.attheme` & `.tgx-theme`) for **Telegram 13.4.4+** and **Telegram X**, updated with complete coverage of new Telegram Android UI keys and an upgraded color expression engine inspired by **exteraGram**.
 
+Генератор динамических тем Material You (Monet) для **актуальных версий Telegram (13.4.4+)** и **Telegram X** — из системных цветов Android 12+ или собственной палитры по изображению/цвету.
 
-### Developers and testers:
-- [8055](https://t.me/the8055u)
-- [TIDI](https://t.me/TIDI286)
-- [R4IN80W](https://t.me/TierOhneNation)
-- [DPROSAN](https://t.me/dprosan)
-- [G_Alex](https://t.me/Mi_G_alex)
+---
 
+### What's New in This Fork / Что нового в этом форке
 
-[If you find bug, please create issues](https://github.com/c3r5b8/Telegram-Monet/issues/new)
+- **100% Telegram 13.4.4 Key Coverage (864/864 themeable `ThemeColors.java` keys)**:
+  - **Liquid Glass** bottom navigation & top panels (`glass_*`).
+  - **Compact Mode** — all 43 `chat_compact_*` keys including voice transcription and compact glass outlines.
+  - **Code Blocks & Syntax Highlighting** (`chat_inCodeBackground`, `chat_outCodeBackground`, `code_*`).
+  - Quotes, replies, voice dictation highlight (`chat_outSpokenWord`), location placeholders, share sheet, live stories, and bot keyboard buttons.
+- **Upgraded Color Expression Engine (`MonetColorEngine`)**:
+  - Supports **exteraGram**-compatible modifiers for alpha, saturation, and lightness (`n1_900(a=64)`, `n1_900(l=80)`).
+  - Supports Material Color Utilities HCT hue harmonization (`...h` suffix and `mRed*` / `mGreen*` tokens) while preserving alpha channels.
+  - Line-by-line AST compiler for `.attheme` and `.tgx-theme` (eliminating substring replacement collisions and premature `end` truncation).
+- **Bug Fixes & Quality Improvements**:
+  - Fixed alternative outgoing message style (`isAlterOutColor`) key lookup and combined gradient + alternative bubble behavior.
+  - Fixed voice note recording button icon contrast across all 9 Material 3 schemes (including Fidelity & Vibrant).
+  - Fixed dark-mode cold launch splash screen flash (`values-night/themes.xml`).
+  - Prevented AMOLED toggle from darkening Light theme generation.
+  - Added optional **Colorful Harmonized Avatars** toggle.
+  - Added [`scripts/check_telegram_keys.ps1`](scripts/check_telegram_keys.ps1) to diff templates against official `DrKLO/Telegram` `ThemeColors.java` for future Telegram updates.
 
+---
 
-### Translators
-- [Arabic](https://t.me/MMETMA2)
-- [Bengali India](https://t.me/pubglover0_01)
-- [German](https://t.me/lelehier)
-- [Spanish](https://t.me/yoshijulas)
-- [Persian](https://t.me/ItsEeleeya_uwu)
-- [Filipino](https://t.me/znarfm)
-- French - Pierre
-- [Hindi](https://t.me/ShivanshVerma)
-- [Croatian](https://t.me/Haxyme)
-- Indonesian [1](https://t.me/DarmaCahyadi) & [2](https://t.me/ravaeru)
-- [Italian](https://t.me/thetruejake)
-- [Hebrew](https://t.me/MeniViner)
-- [Kabyle](https://t.me/mld9401)
-- [Dutch](https://t.me/TheTruePrism)
-- [Polish](https://t.me/Lambada10)
-- [Europe Portuguese](https://github.com/ReduxFlakes)
-- [Brazilian portuguese](https://t.me/Bygrilinho)
-- [Romanian](https://t.me/igram96)
-- [Tagalog](https://t.me/quantumpi6)
-- [Turkish](https://t.me/Teaqaria)
-- [Ukrainian](https://t.me/the_dise)
-- [Uzbek](https://t.me/FerNikoMF)
-- [Vietnamese](https://t.me/masarou)
-- [Japanese](https://t.me/ot_inc)
+### Credits & Upstream Projects
+
+- Original **Telegram Monet** by [c3r5b8](https://github.com/c3r5b8/Telegram-Monet), [8055](https://t.me/the8055u), [TIDI](https://t.me/TIDI286), [R4IN80W](https://t.me/TierOhneNation), [DPROSAN](https://t.me/dprosan), and [G_Alex (`mi-g-alex`)](https://github.com/mi-g-alex/Telegram-Monet).
+- Official Telegram for Android theme system reference: [DrKLO/Telegram](https://github.com/DrKLO/Telegram).
+- Monet color modifier & Compact Mode mapping inspiration: [exteraSquad/exteraGram](https://github.com/exteraSquad/exteraGram).

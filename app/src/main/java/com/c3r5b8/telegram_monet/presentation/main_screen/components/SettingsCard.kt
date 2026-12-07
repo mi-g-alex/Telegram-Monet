@@ -26,12 +26,14 @@ fun SettingsCard(
 	isAmoled: Boolean,
 	isGradient: Boolean,
 	isAvatarGradient: Boolean,
+	isColorfulAvatars: Boolean = false,
 	isNicknameColorful: Boolean,
 	isAlterOutColor: Boolean,
 	isUseDivider: Boolean,
 	setAmoled: (value: Boolean) -> Unit,
 	setGradient: (value: Boolean) -> Unit,
 	setAvatarGradient: (value: Boolean) -> Unit,
+	setColorfulAvatars: (value: Boolean) -> Unit = {},
 	setNicknameColorful: (value: Boolean) -> Unit,
 	setUseAlterOutColor: (value: Boolean) -> Unit,
 	setUseDivider: (value: Boolean) -> Unit,
@@ -59,6 +61,12 @@ fun SettingsCard(
 			stringResource(R.string.settings_card_use_gradient_avatars),
 			isAvatarGradient,
 			setAvatarGradient,
+		)
+
+		SettingItem(
+			stringResource(R.string.settings_card_colorful_avatars),
+			isColorfulAvatars,
+			setColorfulAvatars,
 		)
 
 		SettingItem(
